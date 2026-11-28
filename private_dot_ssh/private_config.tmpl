@@ -34,6 +34,14 @@ Host proxmox-server
     IdentityFile ~/.ssh/azin_omarchy_to_proxmox
 {{- end }}
 
+{{- if .nasIP }}
+# Synology NAS
+Host Delgosha_NAS
+    HostName {{ .nasIP }}
+    User {{ .nasUser }}
+    IdentityFile ~/.ssh/azin_omarchy_to_nas
+{{- end }}
+
 Host *
     AddKeysToAgent yes
     IdentitiesOnly yes
