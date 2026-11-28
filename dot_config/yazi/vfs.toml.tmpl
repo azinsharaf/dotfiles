@@ -1,21 +1,32 @@
 {{- if .dockerServerIP }}
 [sftp.docker-server]
+kind = "sftp"
 host = {{ .dockerServerIP | quote }}
 user = {{ .dockerServerUser | quote }}
 port = 22
-key_file = "~/.ssh/docker-server"
+key_file = "~/.ssh/azin_omarchy_to_docker"
 {{ end }}
 {{- if .proxmoxServerIP }}
 [sftp.proxmox-server]
+kind = "sftp"
 host = {{ .proxmoxServerIP | quote }}
 user = {{ .proxmoxServerUser | quote }}
 port = 22
-key_file = "~/.ssh/proxmox-server"
+key_file = "~/.ssh/azin_omarchy_to_proxmox"
 {{ end }}
 {{- if .macbookProIP }}
 [sftp.azin-macbook-pro]
+kind = "sftp"
 host = {{ .macbookProIP | quote }}
 user = {{ .macbookProUser | quote }}
 port = 22
-key_file = "~/.ssh/azin-macbook-pro"
+key_file = "~/.ssh/azin_omarchy_to_macbook"
+{{ end }}
+{{- if .nasIP }}
+[sftp.delgosha-nas]
+kind = "sftp"
+host = {{ .nasIP | quote }}
+user = {{ .nasUser | quote }}
+port = 22
+key_file = "~/.ssh/azin_omarchy_to_nas"
 {{ end }}
