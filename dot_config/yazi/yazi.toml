@@ -36,15 +36,15 @@ edit = [
 open = [
 	{ run = 'xdg-open %s1',                 desc = "Open", for = "linux" },
 	{ run = 'open %s1',                     desc = "Open", for = "macos" },
-	{ run = 'start "" "%s1"', orphan = true, desc = "Open", for = "windows" },
+	{ run = 'start "" %s1', orphan = true, desc = "Open", for = "windows" },
 	{ run = 'termux-open %s1',              desc = "Open", for = "android" },
 ]
 reveal = [
 	{ run = 'xdg-open %d1',                          desc = "Reveal", for = "linux" },
 	{ run = 'open -R %s1',                           desc = "Reveal", for = "macos" },
-	{ run = 'explorer /select,"%s1"', orphan = true, desc = "Reveal", for = "windows" },
+	{ run = 'explorer /select,%s1', orphan = true, desc = "Reveal", for = "windows" },
 	{ run = 'termux-open %d1',                       desc = "Reveal", for = "android" },
-	{ run = '''exiftool "%s1"; echo "Press enter to exit"; read _''', block = true, desc = "Show EXIF", for = "unix" },
+	{ run = '''exiftool %s1; echo "Press enter to exit"; read _''', block = true, desc = "Show EXIF", for = "unix" },
     { run = '''pwsh -NoProfile -Command "exiftool -common '%s1'; Write-Host 'Press Enter...'; [void][System.Console]::ReadLine()"''', block = true, desc = "Show EXIF", for = "windows" },
 ]
 extract = [
@@ -53,7 +53,7 @@ extract = [
 play = [
 	{ run = 'mpv --force-window %s', orphan = true, for = "unix" },
 	{ run = 'mpv --force-window %s', orphan = true, for = "windows" },
-	{ run = '''mediainfo "%s1"; echo "Press enter to exit"; read _''', block = true, desc = "Show media info", for = "unix" },
+	{ run = '''mediainfo %s1; echo "Press enter to exit"; read _''', block = true, desc = "Show media info", for = "unix" },
 ]
 
 open-arcgispro = [
