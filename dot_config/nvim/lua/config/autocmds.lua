@@ -6,3 +6,7 @@
 --
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
+
+-- Disable diagnostics by default (toggle with <leader>ud)
+-- This file already runs on VeryLazy, so call directly.
+vim.diagnostic.enable(false)
