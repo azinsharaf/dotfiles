@@ -117,7 +117,15 @@ if (Test-Path Alias:ls)
 }
 
 function ls
-{eza  --long -a --group-directories-first --icons --color=auto --header
+{
+    # eza can't handle UNC paths (\\server\share), so fall back to Get-ChildItem
+    if ($args | Where-Object { $_ -is [string] -and $_ -match '^\\\\' })
+    {
+        Get-ChildItem @args
+    } else
+    {
+        eza --long -a --group-directories-first --icons --color=auto --header @args
+    }
 }
 
 function ll
