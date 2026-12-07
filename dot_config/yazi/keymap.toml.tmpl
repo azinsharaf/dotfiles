@@ -406,7 +406,14 @@ keymap = [
 # dropping to the shell
 [[mgr.prepend_keymap]]
 on   = "<C-s>"
-run  = 'shell "nu.exe" --block'
+run  = 'shell "pwsh.exe -NoLogo" --block'
+for  = "windows"
+desc = "Open Shell here"
+
+[[mgr.prepend_keymap]]
+on   = "<C-s>"
+run  = 'shell "$SHELL" --block'
+for  = "unix"
 desc = "Open Shell here"
 
 # maximize/restore preview
