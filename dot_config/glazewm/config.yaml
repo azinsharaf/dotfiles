@@ -170,6 +170,10 @@ window_rules:
     match:
       - window_process: { equals: "mpv" }
 
+  - commands: ["set-tiling"]
+    match:
+      - window_process: { equals: "SSMS" }
+
   - commands: ["move --workspace 5"]
     match:
       - window_process: { regex: "SmartClient" }
