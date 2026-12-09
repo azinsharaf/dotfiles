@@ -104,8 +104,8 @@ return {
         require("obsidian").setup({
 
             workspaces = {
-                { name = "personal_notes", path = get_vault_paths().personal_notes },
                 { name = "work_notes", path = get_vault_paths().work_notes },
+                { name = "personal_notes", path = get_vault_paths().personal_notes },
             },
             link = {
                 style = "wiki",
