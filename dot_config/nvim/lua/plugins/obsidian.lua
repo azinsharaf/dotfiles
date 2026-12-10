@@ -118,6 +118,7 @@ return {
             -- wiki_link_func = require("obsidian.builtin").wiki_link_id_prefix,
             -- markdown_link_func = require("obsidian.builtin").markdown_link,
             open_notes_in = "current",
+            picker = { name = "snacks.picker" },
             legacy_commands = false,
 
             ---@class obsidian.config.FrontmatterOpts
