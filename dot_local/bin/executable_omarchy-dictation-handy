@@ -1,0 +1,26 @@
+#!/bin/bash
+
+# omarchy:summary=Record dictation using Handy
+# omarchy:args=<start|stop|toggle>
+
+# Handy has only a toggle command, so detect whether it is recording by
+# checking for its open microphone stream (it exists only while recording).
+recording() {
+  local pid
+  pid=$(pgrep -x handy) || return 1
+  pactl list source-outputs 2>/dev/null | grep -q "application.name = \"cpal-pulseaudio-$pid\""
+}
+
+ensure_running() {
+  pgrep -x handy >/dev/null && return
+  setsid handy --start-hidden >/dev/null 2>&1 &
+  for _ in {1..50}; do pgrep -x handy >/dev/null && break; sleep 0.1; done
+  sleep 1
+}
+
+case "${1:-}" in
+  start)  recording && exit 0; ensure_running; handy --toggle-transcription ;;
+  stop)   recording || exit 0; handy --toggle-transcription ;;
+  toggle) ensure_running; handy --toggle-transcription ;;
+  *) echo "Usage: omarchy dictation handy <start|stop|toggle>" >&2; exit 1 ;;
+esac

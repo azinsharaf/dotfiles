@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# omarchy:hidden=true
+# omarchy:summary=Install Handy and make it the dictation backend
+
+yay -S --needed --noconfirm handy-bin && omarchy-dictation-use handy
