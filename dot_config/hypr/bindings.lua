@@ -7,6 +7,9 @@ require("default.hypr.bindings.utilities")
 require("default.hypr.bindings.applications")
 require("default.hypr.bindings.dictation")
 
+-- Handy dictation (its own global shortcut does not work on Wayland)
+o.bind("CTRL + ALT + SPACE", "Toggle dictation (Handy)", "omarchy-dictation toggle")
+
 -- ============================================
 -- Vim-style window focus (h/j/k/l)
 -- ============================================
@@ -156,3 +159,45 @@ o.bind("SUPER + M", "Minimize window", hl.dsp.window.move({
   workspace = "special:omarchy-minimized",
   follow = false,
 }))
+-- omarchy-which-key:begin
+local omarchy_which_key_codes = {
+  [37] = { name = "ctrl_1", bit = 4 },
+  [50] = { name = "shift_1", bit = 1 },
+  [62] = { name = "shift_2", bit = 1 },
+  [64] = { name = "alt_1", bit = 8 },
+  [105] = { name = "ctrl_2", bit = 4 },
+  [108] = { name = "alt_2", bit = 8 },
+  [133] = { name = "super_1", bit = 64 },
+  [134] = { name = "super_2", bit = 64 },
+  [203] = { name = "alt_3", bit = 8 },
+  [205] = { name = "alt_4", bit = 8 },
+  [206] = { name = "super_3", bit = 64 },
+}
+local omarchy_which_key_bits = {
+  ctrl_1 = 4,
+  shift_1 = 1,
+  shift_2 = 1,
+  alt_1 = 8,
+  ctrl_2 = 4,
+  alt_2 = 8,
+  super_1 = 64,
+  super_2 = 64,
+  alt_3 = 8,
+  alt_4 = 8,
+  super_3 = 64,
+}
+local omarchy_which_key_held = {}
+hl.on("input.keyboard.key", function(keycode, time, state)
+  local key = omarchy_which_key_codes[keycode]
+  -- Only a modifier change moves the guide. A shortcut key is ignored so
+  -- that one held Super can run several shortcuts in a row.
+  if not key then return end
+  local pressed = state == 1
+  omarchy_which_key_held[key.name] = pressed or nil
+  local mask = 0
+  for name, _ in pairs(omarchy_which_key_held) do
+    mask = mask | omarchy_which_key_bits[name]
+  end
+  hl.exec_cmd("which-key-trigger state " .. tostring(time) .. " " .. tostring(mask))
+end)
+-- omarchy-which-key:end
