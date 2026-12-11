@@ -1,7 +1,8 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.9.0",
   "defaultProvider": "openrouter",
   "enabledModels": [
+    "~anthropic/claude-opus-latest",
     "~anthropic/claude-sonnet-latest",
     "~anthropic/claude-haiku-latest",
     "~openai/gpt-sol-latest",
@@ -31,8 +32,8 @@
   "tuiMode": "fullscreen",
   "theme": "tokyo-night",
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@narumitw/pi-btw\",\"scope\":\"user\"}": "0.65.0",
-    "{\"source\":\"npm:@narumitw/pi-starship\",\"scope\":\"user\"}": "0.69.0",
-    "{\"source\":\"npm:@narumitw/pi-plan-mode\",\"scope\":\"user\"}": "0.64.0"
+    "{\"source\":\"npm:@narumitw/pi-btw\",\"scope\":\"user\"}": "0.67.0",
+    "{\"source\":\"npm:@narumitw/pi-starship\",\"scope\":\"user\"}": "0.69.1",
+    "{\"source\":\"npm:@narumitw/pi-plan-mode\",\"scope\":\"user\"}": "0.66.0"
   }
 }
