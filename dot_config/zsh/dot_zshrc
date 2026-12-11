@@ -79,6 +79,7 @@ bindkey '^[[A'  up-line-or-beginning-search    # Up arrow
 bindkey '^[[B'  down-line-or-beginning-search  # Down arrow
 
 # ── Aliases ──
+alias stu-e2='stu -p e2'
 alias ls='eza --group-directories-first 2>/dev/null || ls --color=auto'
 alias l='eza -lah --group-directories-first --icons 2>/dev/null || ls -lah'
 alias ll='eza -lh --group-directories-first 2>/dev/null || ls -lh'
