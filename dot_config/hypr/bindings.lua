@@ -7,6 +7,10 @@ require("default.hypr.bindings.utilities")
 require("default.hypr.bindings.applications")
 require("default.hypr.bindings.dictation")
 
+-- Unbind SUPER+RETURN (was: Terminal) and open herdr-app instead
+hl.unbind("SUPER + RETURN")
+o.bind("SUPER + RETURN", "Herdr", { launch = "herdr-app" })
+
 -- Handy dictation (its own global shortcut does not work on Wayland)
 o.bind("CTRL + ALT + SPACE", "Toggle dictation (Handy)", "omarchy-dictation toggle")
 
