@@ -117,6 +117,17 @@ o.bind("SUPER + S", "Toggle scratchpad", hl.dsp.workspace.toggle_special("scratc
 o.bind("SUPER + ALT + S", "Move window to scratchpad", hl.dsp.window.move({ workspace = "special:scratchpad", follow = false }))
 
 -- ============================================
+-- Workspace navigation with A / S / D
+-- ============================================
+
+-- Unbind SUPER+A (was: Select all) and SUPER+S (was: Toggle scratchpad)
+hl.unbind("SUPER + A")
+hl.unbind("SUPER + S")
+o.bind("SUPER + A", "Previous workspace", hl.dsp.focus({ workspace = "e-1" }))
+o.bind("SUPER + S", "Last focused workspace", hl.dsp.focus({ workspace = "previous" }))
+o.bind("SUPER + D", "Next workspace", hl.dsp.focus({ workspace = "e+1" }))
+
+-- ============================================
 -- Mouse bindings
 -- ============================================
 
