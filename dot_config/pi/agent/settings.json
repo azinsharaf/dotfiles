@@ -2,11 +2,12 @@
   "lastChangelogVersion": "1.9.1",
   "defaultProvider": "openrouter",
   "enabledModels": [
-    "~anthropic/claude-opus-latest",
-    "~anthropic/claude-sonnet-latest",
-    "~anthropic/claude-haiku-latest",
-    "~openai/gpt-sol-latest",
-    "deepseek/deepseek-v4-pro-0813"
+    "openrouter/~anthropic/claude-opus-latest",
+    "openrouter/~anthropic/claude-sonnet-latest",
+    "openrouter/~anthropic/claude-haiku-latest",
+    "openrouter/~openai/gpt-sol-latest",
+    "openrouter/deepseek/deepseek-v4-pro-0813",
+    "openrouter/google/gemini-4-neon"
   ],
   "hideThinkingBlock": true,
   "compaction": {
