@@ -37,20 +37,28 @@
         {
             "type": "os",
             "format": " {4}",
+{{- if eq .chezmoi.os "windows" }}
             "key": " \uf17a",
+{{- else }}
+            "key": " \uf303",
+{{- end }}
             "keyWidth": 4,
             "keyColor": "red"
         },
         {
             "type": "kernel",
+{{- if eq .chezmoi.os "windows" }}
             "format": " {1} {4} ({5})",
+{{- else }}
+            "format": " {sysname} {release}",
+{{- end }}
             "key": " \udb82\udcd6",
             "keyWidth": 4,
             "keyColor": "red"
         },
         {
-            "type": "host",
-            "format": " {1}",
+            "type": "title",
+            "format": " {user-name}@{host-name}",
             "key": " \udb80\udf22",
             "keyWidth": 4,
             "keyColor": "blue"
@@ -62,7 +70,18 @@
         {
             "type": "terminal",
             "format": " {5}",
+{{- if eq .chezmoi.os "windows" }}
             "key": " \uf155W",
+{{- else }}
+            "key": " \uf489",
+{{- end }}
+            "keyWidth": 4,
+            "keyColor": "blue"
+        },
+        {
+            "type": "wm",
+            "format": " {pretty-name} {version} ({protocol-name})",
+            "key": " \uf2d2",
             "keyWidth": 4,
             "keyColor": "blue"
         },
@@ -75,7 +94,11 @@
         },
         {
             "type": "packages",
+{{- if eq .chezmoi.os "windows" }}
             "format": " {20} (scoop), {21} (choco), {24} (winget)",
+{{- else }}
+            "format": " {pacman} (pacman)",
+{{- end }}
             "key": " 󰏖",
             "keyWidth": 4,
             "keyColor": "magenta"
@@ -101,6 +124,13 @@
             "format": "\u256d────{#37}Hardware{#34}─────────────────────────────────\u256e"
         },
         {
+            "type": "board",
+            "format": " {name}",
+            "key": " \udb80\udedb",
+            "keyWidth": 4,
+            "keyColor": "green"
+        },
+        {
             "type": "cpu",
             "format": " {1} ({4}) @ {7}",
             "key": " \uf4bc",
@@ -117,7 +147,8 @@
         {
             "type": "memory",
             "key": " \uefc5",
-            "format": " {2}",
+            "format": " {1} / {2} ({3})",
+            "percent": { "type": 1 },
             "keyWidth": 4,
             "keyColor": "yellow"
         },
@@ -132,6 +163,30 @@
             "type": "disk",
             "key": " \udb80\udeca",
             "format": " {1} / {2} ({3}) {9}",
+            "percent": { "type": 1 },
+            "keyWidth": 4,
+            "keyColor": "cyan"
+        },
+        {
+            "type": "custom",
+            "format": "\u2570─────────────────────────────────────────────\u256f"
+        },
+        {
+            "type": "custom",
+            "format": "\u256d────{#37}Network{#34}──────────────────────────────────\u256e"
+        },
+        {
+            "type": "localip",
+            "format": " {ipv4} ({ifname})",
+            "key": " \udb80\ude00",
+            "keyWidth": 4,
+            "keyColor": "cyan"
+        },
+        {
+            "type": "publicip",
+            "format": " {ip} ({location})",
+            "timeout": 1000,
+            "key": " \udb81\udfa0",
             "keyWidth": 4,
             "keyColor": "cyan"
         },
