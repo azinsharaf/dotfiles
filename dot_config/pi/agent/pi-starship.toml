@@ -1,5 +1,5 @@
 # Balanced Pi footer with Nerd Font symbols.
-format = "$brand$model$thinking$directory$git_branch$git_status$activity$context$time"
+format = "$brand$model$thinking$directory$git_branch$git_status$activity$context"
 
 [brand]
 symbol = ""
@@ -21,6 +21,9 @@ symbol = "󰑮"
 
 [context]
 symbol = "󰍛"
-
-[time]
-symbol = ""
+format = "[$symbol $tokens/$window ($percentage) ]($style)"
+display = [
+  { threshold = 0, style = "bold green", hidden = false },
+  { threshold = 60, style = "bold yellow", hidden = false },
+  { threshold = 80, style = "bold red", hidden = false },
+]
